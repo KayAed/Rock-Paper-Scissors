@@ -6,20 +6,80 @@ console.log("Rock, Paper, Scissors");
 //.toFixed(3) was added because on checking the output of the original code,
 //Rock, Paper, Scissors or some decimal number would be printed. Rounding up
 //and restricting the generated numbers to 3dp helps curb that.
-let generatedNumber = Math.random().toFixed(3);
+function getComputerChoice(generatedNumber) {
+    generatedNumber = Math.random().toFixed(3);
 
-if (generatedNumber >= 0.000 && generatedNumber <= 0.339) {
-    generatedNumber = "Rock"
-} else if (generatedNumber >= 0.340 && generatedNumber <= 0.669) {
-    generatedNumber = "Paper"
-} else if (generatedNumber >= 0.670 && generatedNumber <= 0.999) {
-    generatedNumber = "Scissors"
+    if (generatedNumber >= 0.000 && generatedNumber <= 0.339) {
+        generatedNumber = "rock"
+    } else if (generatedNumber >= 0.340 && generatedNumber <= 0.669) {
+        generatedNumber = "paper"
+    } else if (generatedNumber >= 0.670 && generatedNumber <= 0.999) {
+        generatedNumber = "scissors"
+    }
+
+    return generatedNumber;
+}
+// console.log(getComputerChoice());
+
+function getHumanChoice(userInput) {
+    input = prompt("Rock, Paper, Scissors x2. Play!: ");
+    userInput = input.toLowerCase();
+
+    return userInput;
 }
 
-// console.log(generatedNumber);
+// console.log("You picked " + getHumanChoice());
+// console.log(getHumanChoice());
 
-let userInput = prompt("Rock, Paper, Scissors x2. Play!: ");
 
+let computerScore = 0;
+let humanScore = 0;
+
+function playRound (humanChoice, computerChoice) {
+    humanChoice = getHumanChoice();
+    computerChoice = getComputerChoice();
+
+    if (humanChoice === computerChoice) {
+    console.log("It's a tie!");
+    return "tie";
+
+    } else if (humanChoice === "rock" && computerChoice === "paper") {
+        console.log("You lose! Paper beats Rock");
+        return "Computer Wins";
+
+    } else if (humanChoice === "scissors" && computerChoice === "paper") {
+        console.log("You Win! Scissors cuts Paper");
+        return "User Wins";
+
+    } else if (humanChoice === "paper" && computerChoice === "rock") {
+        console.log("You Win! Paper beats Rock");
+        return "User Wins";
+
+    } else if (humanChoice === "scissors" && computerChoice === "rock") {
+        console.log("You lose! Rock crushes Scissors");
+        return "Computer Wins";
+
+    } else if (humanChoice === "rock" && computerChoice === "scissors") {
+        console.log("You Win! Rock crushes Scissors");
+        return "User Wins";
+
+    } else if (humanChoice === "paper" && computerChoice === "scissors") {
+        console.log("You lose! Scissors cuts Paper");
+        return "Computer Wins";
+
+    } else {
+        console.log("Wrong Input. Please try again.");
+        return "Invalid";
+    }
+    // return playRound();
+}
+
+/*
+for (computerScore = 0; playRound() === "")
+
+console.log(playRound());
+
+/*
 if (userInput === generatedNumber) {
     console.log("It's a tie!")
 } else if (userInput === "Rock" && generatedNumber === "Paper") {
@@ -37,3 +97,4 @@ if (userInput === generatedNumber) {
 } else {
     console.log("Wrong Input. Please try again.")
 }
+*/
