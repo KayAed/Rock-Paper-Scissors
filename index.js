@@ -1,6 +1,3 @@
-console.log("Rock, Paper, Scissors");
-
-
 //The code below uses the Math.random function to generate random numbers,
 //then switch categorise them into 3, under Rock, Paper, Scissors.
 //.toFixed(3) was added because on checking the output of the original code,
@@ -19,7 +16,6 @@ function getComputerChoice(generatedNumber) {
 
     return generatedNumber;
 }
-// console.log(getComputerChoice());
 
 function getHumanChoice(userInput) {
     input = prompt("Rock, Paper, Scissors x2. Play!: ");
@@ -27,10 +23,6 @@ function getHumanChoice(userInput) {
 
     return userInput;
 }
-
-// console.log("You picked " + getHumanChoice());
-// console.log(getHumanChoice());
-
 
 let computerScore = 0;
 let humanScore = 0;
@@ -71,14 +63,15 @@ function playRound (humanChoice, computerChoice) {
         console.log("Wrong Input. Please try again.");
         return "Invalid";
     }
-    // return playRound();
 }
 
-/*
-for (computerScore = 0; playRound() === "")
+// result = playRound();
+// if (result === "Tie") {
+//     humanScore
+// }
 
-console.log(playRound());
 
+//below is the original attempt before reading all the instructions in the course material.
 /*
 if (userInput === generatedNumber) {
     console.log("It's a tie!")
