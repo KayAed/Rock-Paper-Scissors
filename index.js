@@ -65,10 +65,29 @@ function playRound (humanChoice, computerChoice) {
     }
 }
 
-// result = playRound();
-// if (result === "Tie") {
-//     humanScore
-// }
+function playGame (gameRound) {
+    gameRound = 0;
+
+    while (gameRound <= 4 ) {
+        result = playRound();
+
+        if (result === "User Wins") {
+            humanScore++;
+            console.log("Player " + humanScore + " - " + computerScore + " Computer");
+            gameRound++
+        } else if (result === "Computer Wins") {
+            computerScore++;
+            console.log("Player " + humanScore + " - " + computerScore + " Computer");
+            gameRound++
+        } else {
+            console.log("Try again")
+        }
+    }
+    return;
+}
+
+playGame();
+
 
 
 //below is the original attempt before reading all the instructions in the course material.
