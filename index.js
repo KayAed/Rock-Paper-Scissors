@@ -65,24 +65,36 @@ function playRound (humanChoice, computerChoice) {
     }
 }
 
-function playGame (gameRound) {
-    gameRound = 0;
+function delay(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+}
 
-    while (gameRound <= 4 ) {
+async function playGame (gameRound) {
+
+    for (gameRound = 0; gameRound <= 4; gameRound++) {
         result = playRound();
 
         if (result === "User Wins") {
             humanScore++;
             console.log("Player " + humanScore + " - " + computerScore + " Computer");
-            gameRound++
         } else if (result === "Computer Wins") {
             computerScore++;
             console.log("Player " + humanScore + " - " + computerScore + " Computer");
-            gameRound++
         } else {
             console.log("Try again")
         }
+
+        await delay(2000);
     }
+
+    if (computerScore > humanScore) {
+        console.log("Computer Wins this round!");
+    } else if (humanScore === computerScore) {
+        console.log("It's a tie. No winner this round. Try again!");
+    } else {
+        console.log("You win the computer! Such luck. hehehehhe");
+    }
+
     return;
 }
 
